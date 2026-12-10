@@ -444,18 +444,28 @@ const loop=now=>{
   cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*1.8,p.y-p.vy*1.8);cx.stroke();}
  if(t<tEnd||parts.length)raf=requestAnimationFrame(loop);else cx.clearRect(0,0,W,H);
 };
-const play=()=>{
- if(played)return;played=true;
+/* sakrij naslov i vrati animaciju na početak (prije svakog prikaza naslovnice) */
+let preT=0;
+const reset=()=>{
  if(RM)return;
- const end=prep();tEnd=end;ht.classList.add('weld');txtEl.classList.add('pre');
- const go=()=>{fit();ht.classList.add('go');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-  setTimeout(()=>txtEl.classList.remove('pre'),end+200);};
+ if(!played){tEnd=prep();played=true;ht.classList.add('weld');}
+ cancelAnimationFrame(raf);clearTimeout(preT);parts=[];
+ cx.clearRect(0,0,cv.width,cv.height);
+ ht.classList.remove('go');txtEl.classList.add('pre');
+};
+/* pokreni varenje ispočetka – svaki put kad se dođe na naslovnicu */
+const play=()=>{
+ if(RM)return;
+ reset();
+ const go=()=>{fit();void ht.offsetWidth;ht.classList.add('go');t0=performance.now();raf=requestAnimationFrame(loop);
+  preT=setTimeout(()=>txtEl.classList.remove('pre'),tEnd+200);};
  (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
 };
 /* --- navigacija po stranicama --- */
 const views=['naslovnica','o-meni','radovi','kontakt'];
 const target=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'naslovnica';};
 const show=v=>{
+ if(v==='naslovnica')reset(); /* naslov skriven dok se kapija otvara, da se ne "vari" iza nje */
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
  document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  window.scrollTo(0,0);
