@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker koji samo služi statičnu stranicu iz mape public/
+  // "name" mora biti isti kao ime Workera u Cloudflare sučelju
+  "name": "bramar-ig",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

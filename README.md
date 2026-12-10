@@ -2,19 +2,19 @@
 
 Statična web stranica bravarskog obrta Marinović Bravarija iz Požege.
 
-Cijela stranica je u jednoj datoteci, `index.html` (HTML, CSS i JavaScript), uz slike u istoj mapi. Nema build koraka ni ovisnosti.
+Cijela stranica je u mapi `public/`: jedna datoteka `index.html` (HTML, CSS i JavaScript) i slike. Nema build koraka ni ovisnosti.
 
 ## Lokalno pokretanje
 
 ```
-python -m http.server 8000
+python -m http.server 8000 -d public
 ```
 
 Zatim otvori http://localhost:8000.
 
 ## Objava
 
-Na hosting (npr. Cloudflare Pages) se kopiraju sve datoteke iz mape, bez build naredbe.
+Stranica se objavljuje kao Cloudflare Worker sa statičnim datotekama (`wrangler.jsonc`). Cloudflare je spojen na ovaj repozitorij i nakon svakog pusha na `main` sam pokreće `npx wrangler deploy`, koji objavi sadržaj mape `public/`.
 
 ## Slike
 
